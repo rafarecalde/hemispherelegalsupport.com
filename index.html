@@ -214,7 +214,7 @@
   .market-stat .ms .n em{font-style:normal;color:var(--teal);}
   .market-stat .ms .l{font-size:.8rem;color:var(--slate-light);margin-top:6px;}
   .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;}
-  .market{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;transition:box-shadow .2s,transform .2s,border-color .2s;}
+  .market{display:block;color:inherit;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 24px;transition:box-shadow .2s,transform .2s,border-color .2s;}
   .market:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:#d4e0f5;}
   .market .mtop{display:flex;align-items:center;gap:11px;}
   .market .fl{width:26px;height:18px;border-radius:3px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);overflow:hidden;display:flex;flex-direction:column;}
@@ -226,6 +226,10 @@
   .mpill.soon{background:#eef1f6;color:var(--slate-light);}
   .market .cities{font-size:.86rem;color:var(--slate);margin-top:13px;}
   .market .hq{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-top:10px;display:inline-flex;align-items:center;gap:5px;}
+  .market .mgo{font-size:.78rem;font-weight:600;color:var(--blue);margin-top:14px;display:inline-flex;align-items:center;gap:5px;}
+  .market-chooser{margin-top:30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 20px;box-shadow:var(--shadow-sm);}
+  .market-chooser .mc-label{font-family:var(--display);font-weight:700;font-size:.96rem;color:var(--ink);}
+  .market-chooser select{max-width:320px;flex:1;min-width:200px;}
   .market-foot{margin-top:24px;font-size:.92rem;color:var(--slate);display:flex;align-items:center;gap:9px;}
   .market-foot svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:2;}
 
@@ -572,40 +576,71 @@
         <p class="lede">Local specialists in every market, one operations team, one invoice. We're building across the region &mdash; with Ecuador as our home base and first operational market.</p>
       </div>
       <div class="market-stat">
-        <div class="ms"><div class="n"><em>6</em></div><div class="l">Markets &amp; growing</div></div>
+        <div class="ms"><div class="n"><em>8</em></div><div class="l">Markets &amp; growing</div></div>
         <div class="ms"><div class="n">1</div><div class="l">Point of contact</div></div>
         <div class="ms"><div class="n">3</div><div class="l">Languages</div></div>
       </div>
     </div>
 
+    <div class="market-chooser reveal">
+      <span class="mc-label">Go straight to your country &rarr;</span>
+      <select id="countryJump" class="control" aria-label="Jump to a country page">
+        <option value="" disabled selected>Choose a country&hellip;</option>
+        <option value="/ecuador/">Ecuador &mdash; Live</option>
+        <option value="/mexico/">Mexico &mdash; Launching</option>
+        <option value="/colombia/">Colombia &mdash; Launching</option>
+        <option value="/argentina/">Argentina</option>
+        <option value="/chile/">Chile</option>
+        <option value="/peru/">Peru</option>
+        <option value="/uruguay/">Uruguay</option>
+        <option value="/venezuela/">Venezuela</option>
+      </select>
+    </div>
+
     <div class="market-grid">
-      <div class="market reveal">
-        <div class="mtop"><span class="fl"><span style="background:#fff"></span><span style="background:#0FA9BC"></span><span style="background:#fff"></span></span><span class="cn">Ecuador</span><span class="mpill live">Live</span></div>
+      <a class="market reveal" href="/ecuador/">
+        <div class="mtop"><span class="fl"><span style="background:#FFDD00;flex:2"></span><span style="background:#034EA2"></span><span style="background:#ED1C24"></span></span><span class="cn">Ecuador</span><span class="mpill live">Live</span></div>
         <div class="cities">Quito &middot; Guayaquil &middot; Cuenca</div>
         <div class="hq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Regional headquarters</div>
-      </div>
-      <div class="market reveal">
+        <div class="mgo">Explore Ecuador &rarr;</div>
+      </a>
+      <a class="market reveal" href="/mexico/">
         <div class="mtop"><span class="fl"><span style="background:#006847"></span><span style="background:#fff"></span><span style="background:#CE1126"></span></span><span class="cn">Mexico</span><span class="mpill launch">Launching</span></div>
         <div class="cities">Mexico City &middot; Guadalajara &middot; Monterrey</div>
-      </div>
-      <div class="market reveal">
-        <div class="mtop"><span class="fl"><span style="background:#FCD116"></span><span style="background:#003893"></span><span style="background:#CE1126"></span></span><span class="cn">Colombia</span><span class="mpill launch">Launching</span></div>
+        <div class="mgo">Explore Mexico &rarr;</div>
+      </a>
+      <a class="market reveal" href="/colombia/">
+        <div class="mtop"><span class="fl"><span style="background:#FCD116;flex:2"></span><span style="background:#003893"></span><span style="background:#CE1126"></span></span><span class="cn">Colombia</span><span class="mpill launch">Launching</span></div>
         <div class="cities">Bogot&aacute; &middot; Medell&iacute;n &middot; Cali</div>
-      </div>
-      <div class="market reveal">
+        <div class="mgo">Explore Colombia &rarr;</div>
+      </a>
+      <a class="market reveal" href="/argentina/">
+        <div class="mtop"><span class="fl"><span style="background:#75AADB"></span><span style="background:#fff"></span><span style="background:#75AADB"></span></span><span class="cn">Argentina</span><span class="mpill soon">Coming soon</span></div>
+        <div class="cities">Buenos Aires &middot; C&oacute;rdoba &middot; Rosario</div>
+        <div class="mgo">Explore Argentina &rarr;</div>
+      </a>
+      <a class="market reveal" href="/chile/">
+        <div class="mtop"><span class="fl"><span style="background:#0039A6"></span><span style="background:#fff"></span><span style="background:#D52B1E"></span></span><span class="cn">Chile</span><span class="mpill soon">Coming soon</span></div>
+        <div class="cities">Santiago &middot; Valpara&iacute;so &middot; Concepci&oacute;n</div>
+        <div class="mgo">Explore Chile &rarr;</div>
+      </a>
+      <a class="market reveal" href="/peru/">
         <div class="mtop"><span class="fl"><span style="background:#D91023"></span><span style="background:#fff"></span><span style="background:#D91023"></span></span><span class="cn">Peru</span><span class="mpill soon">Coming soon</span></div>
         <div class="cities">Lima &middot; Arequipa &middot; Trujillo</div>
-      </div>
-      <div class="market reveal">
-        <div class="mtop"><span class="fl"><span style="background:#0039A6"></span><span style="background:#fff"></span><span style="background:#D52B1E"></span></span><span class="cn">Chile</span><span class="mpill soon">Coming soon</span></div>
-        <div class="cities">Santiago &middot; Valpara&iacute;so</div>
-      </div>
-      <div class="market reveal">
-        <div class="mtop"><span class="fl"><span style="background:#DA121A"></span><span style="background:#fff"></span><span style="background:#0038A8"></span></span><span class="cn">Panama</span><span class="mpill soon">Coming soon</span></div>
-        <div class="cities">Panama City</div>
-      </div>
+        <div class="mgo">Explore Peru &rarr;</div>
+      </a>
+      <a class="market reveal" href="/uruguay/">
+        <div class="mtop"><span class="fl"><span style="background:#0038A8"></span><span style="background:#fff"></span><span style="background:#0038A8"></span></span><span class="cn">Uruguay</span><span class="mpill soon">Coming soon</span></div>
+        <div class="cities">Montevideo &middot; Punta del Este &middot; Salto</div>
+        <div class="mgo">Explore Uruguay &rarr;</div>
+      </a>
+      <a class="market reveal" href="/venezuela/">
+        <div class="mtop"><span class="fl"><span style="background:#FFCC00"></span><span style="background:#00247D"></span><span style="background:#CF142B"></span></span><span class="cn">Venezuela</span><span class="mpill soon">Coming soon</span></div>
+        <div class="cities">Caracas &middot; Maracaibo &middot; Valencia</div>
+        <div class="mgo">Explore Venezuela &rarr;</div>
+      </a>
     </div>
-    <div class="market-foot"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Colombia, Peru, and additional markets rolling out through 2026. Need a country that isn't listed? Ask &mdash; we can likely cover it.</div>
+    <div class="market-foot"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Ecuador is live now; other markets are rolling out through 2026. Need a country that isn't listed? Ask &mdash; we can likely cover it.</div>
   </div>
 </section>
 
@@ -738,7 +773,7 @@
         <p>A managed network for cross-border legal support &mdash; one accountable provider sourcing, performing, and reporting on services through vetted local specialists across Latin America.</p>
         <div class="lic">A direct-engagement support provider. Not a law firm and not legal advice.<br>One accountable provider &mdash; not a marketplace, directory, or referral service.<br><br>Local firms in the region? A Spanish-language service is coming soon.</div>
       </div>
-      <div class="foot-col"><h4>Markets</h4><a href="#markets">Ecuador</a><a href="#markets">Mexico</a><a href="#markets">Colombia</a><a href="#markets">Peru</a><a href="#markets">Chile &amp; Panama</a></div>
+      <div class="foot-col"><h4>Markets</h4><a href="/ecuador/">Ecuador</a><a href="/mexico/">Mexico</a><a href="/colombia/">Colombia</a><a href="/argentina/">Argentina</a><a href="#markets">All markets</a></div>
       <div class="foot-col"><h4>Services</h4><a href="#services">Service of Process</a><a href="#services">Apostilles &amp; Legalization</a><a href="#services">Legal Translations</a><a href="#services">Company Formation</a><a href="#services">Arbitration Support</a></div>
       <div class="foot-col"><h4>Contact</h4>
         <span class="li"><b>Email</b><br>orders@hemispherelegalsupport.com</span>
@@ -781,6 +816,8 @@
       .catch(function(){orderError.style.display='block';btn.disabled=false;btn.textContent='Submit Request';});
   });
   document.querySelectorAll('.foot-bottom span').forEach(function(s){s.innerHTML=s.innerHTML.replace('2026',new Date().getFullYear());});
+  var countryJump=document.getElementById('countryJump');
+  if(countryJump){countryJump.addEventListener('change',function(){if(countryJump.value){window.location.href=countryJump.value;}});}
 </script>
 </body>
 </html>
